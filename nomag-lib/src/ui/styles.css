@@ -1,0 +1,933 @@
+:root {
+  /* =========================================================================
+   * Thème couleur NoMag — 4 couleurs de base (point d'entrée unique)
+   * Modifiez ces 4 variables (ou appelez applyNoMagTheme() depuis @nomag/lib)
+   * pour changer le thème de toute l'application et des modules.
+   * ========================================================================= */
+  --nm-theme-ink: #000000;
+  --nm-theme-surface: #ffffff;
+  --nm-theme-primary: #ff0066;
+  --nm-theme-neutral: #dddddd;
+
+  /* Surfaces, encres et bordures dérivées */
+  --nm-bg: var(--nm-theme-neutral);
+  --nm-surface: var(--nm-theme-surface);
+  --nm-surface-alt: var(--nm-theme-neutral);
+  --nm-ink: var(--nm-theme-ink);
+  --nm-ink-soft: color-mix(in srgb, var(--nm-theme-ink) 68%, transparent);
+  --nm-ink-muted: color-mix(in srgb, var(--nm-theme-ink) 60%, transparent);
+  --nm-ink-medium: color-mix(in srgb, var(--nm-theme-ink) 55%, transparent);
+  --nm-ink-light: color-mix(in srgb, var(--nm-theme-ink) 40%, transparent);
+  --nm-ink-faint: color-mix(in srgb, var(--nm-theme-ink) 35%, transparent);
+  --nm-ink-overlay: color-mix(in srgb, var(--nm-theme-ink) 55%, transparent);
+  --nm-ink-backdrop: color-mix(in srgb, var(--nm-theme-ink) 25%, transparent);
+  --nm-ink-subtle: color-mix(in srgb, var(--nm-theme-ink) 8%, transparent);
+  --nm-ink-ghost: color-mix(in srgb, var(--nm-theme-ink) 6%, transparent);
+  --nm-border: var(--nm-theme-neutral);
+  --nm-border-strong: var(--nm-theme-ink);
+
+  /* Surfaces translucides dérivées */
+  --nm-surface-alpha-14: color-mix(in srgb, var(--nm-theme-surface) 14%, transparent);
+  --nm-surface-alpha-25: color-mix(in srgb, var(--nm-theme-surface) 25%, transparent);
+  --nm-surface-alpha-45: color-mix(in srgb, var(--nm-theme-surface) 45%, transparent);
+  --nm-neutral-alpha-92: color-mix(in srgb, var(--nm-theme-neutral) 92%, transparent);
+
+  /* Couleur de marque et nuances dérivées */
+  --nm-primary: var(--nm-theme-primary);
+  --nm-primary-dark: color-mix(in srgb, var(--nm-theme-primary) 80%, var(--nm-theme-ink));
+  --nm-primary-soft: color-mix(in srgb, var(--nm-theme-primary) 10%, var(--nm-theme-surface));
+  --nm-primary-faint: color-mix(in srgb, var(--nm-theme-primary) 6%, var(--nm-theme-surface));
+  --nm-primary-light: color-mix(in srgb, var(--nm-theme-primary) 24%, var(--nm-theme-surface));
+  --nm-primary-alpha-07: color-mix(in srgb, var(--nm-theme-primary) 7%, transparent);
+  --nm-primary-alpha-08: color-mix(in srgb, var(--nm-theme-primary) 8%, transparent);
+  --nm-primary-alpha-10: color-mix(in srgb, var(--nm-theme-primary) 10%, transparent);
+  --nm-primary-alpha-16: color-mix(in srgb, var(--nm-theme-primary) 16%, transparent);
+  --nm-primary-alpha-22: color-mix(in srgb, var(--nm-theme-primary) 22%, transparent);
+  --nm-primary-alpha-28: color-mix(in srgb, var(--nm-theme-primary) 28%, transparent);
+  --nm-primary-alpha-55: color-mix(in srgb, var(--nm-theme-primary) 55%, transparent);
+  --nm-primary-alpha-70: color-mix(in srgb, var(--nm-theme-primary) 70%, transparent);
+
+  /* Alias sémantiques */
+  --nm-accent: var(--nm-theme-ink);
+  --nm-accent-hover: var(--nm-theme-ink);
+  --nm-accent-soft: var(--nm-primary-soft);
+  --nm-warm: var(--nm-theme-primary);
+  --nm-success: var(--nm-theme-primary);
+  --nm-success-soft: var(--nm-primary-soft);
+  --nm-danger: var(--nm-theme-surface);
+  --nm-danger-soft: var(--nm-theme-ink);
+  --nm-on-primary: var(--nm-theme-surface);
+  --nm-on-ink: var(--nm-theme-surface);
+
+  --nm-radius: 10px;
+  --nm-shadow: 0 2px 10px var(--nm-ink-subtle);
+  --nm-font-sans: 'Comfortaa', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --nm-font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --nm-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--nm-font-sans);
+  background: var(--nm-bg);
+  color: var(--nm-ink);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--nm-font-serif);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--nm-ink);
+}
+
+input[type='range'] {
+  accent-color: var(--nm-primary);
+}
+
+.nomag-standalone-shell {
+  max-width: 1144px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--nm-surface);
+}
+
+/* Boutons */
+.nomag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.06s ease;
+  white-space: nowrap;
+}
+
+.nomag-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.nomag-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.nomag-btn-sm {
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.nomag-btn-primary {
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+}
+
+.nomag-btn-primary:hover:not(:disabled) {
+  background: var(--nm-ink);
+  opacity: 0.84;
+}
+
+.nomag-btn-secondary {
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+}
+
+.nomag-btn-secondary:hover:not(:disabled) {
+  background: var(--nm-ink);
+  opacity: 0.84;
+}
+
+.nomag-btn-accent {
+  background: var(--nm-warm);
+  color: var(--nm-on-primary);
+}
+
+.nomag-btn-ghost {
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  border-color: var(--nm-border);
+}
+
+.nomag-btn-ghost:hover:not(:disabled) {
+  background: var(--nm-surface-alt);
+}
+
+.nomag-btn-icon {
+  background: transparent;
+  border: none;
+  font-size: 1.15rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--nm-ink-soft);
+}
+
+.nomag-btn-icon:hover {
+  background: var(--nm-surface-alt);
+  color: var(--nm-ink);
+}
+
+.nomag-input {
+  padding: 6px 10px;
+  border: 1px solid var(--nm-border);
+  border-radius: 8px;
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  font-size: 0.9rem;
+  min-width: 130px;
+}
+
+.nomag-input:focus {
+  outline: 2px solid var(--nm-primary);
+  outline-offset: 1px;
+}
+
+/* Player */
+.nomag-player {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nomag-player-header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--nm-surface);
+  border: none;
+  border-bottom: 1px solid var(--nm-border);
+  border-radius: 0;
+  padding: 0 0 16px;
+  box-shadow: none;
+}
+
+.nomag-player-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.nomag-player-brand-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nomag-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nomag-player-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-family: var(--nm-font-serif);
+  letter-spacing: -0.01em;
+}
+
+.nomag-subtitle {
+  margin: 2px 0 0;
+  color: var(--nm-ink-soft);
+  font-size: 0.88rem;
+}
+
+.nomag-brand-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--nm-surface-alt);
+  color: var(--nm-accent);
+  border: 1px solid var(--nm-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.nomag-daily-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--nm-warm);
+  color: var(--nm-on-primary);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.nomag-logo-md {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nomag-logo-md svg {
+  width: 100%;
+  height: 100%;
+}
+
+.nomag-logo-sm {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.nomag-logo-sm svg {
+  width: 100%;
+  height: 100%;
+}
+
+.nomag-header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.nomag-header-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* Toolbar */
+.nomag-toolbar {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--nm-surface);
+  border: none;
+  border-bottom: 1px solid var(--nm-border);
+  border-radius: 0;
+  padding: 14px 0;
+  box-shadow: none;
+}
+
+.nomag-setup-group {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nomag-toolbar-secondary {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--nm-border);
+}
+
+.nomag-toolbar-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nm-ink-soft);
+}
+
+.nomag-daily-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--nm-border);
+  background: var(--nm-surface-alt);
+  color: var(--nm-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nomag-daily-toggle.is-active {
+  background: var(--nm-warm);
+  border-color: var(--nm-warm);
+  color: var(--nm-on-primary);
+}
+
+.nomag-daily-toggle input {
+  accent-color: var(--nm-ink);
+  cursor: pointer;
+}
+
+.nomag-seed-group,
+.nomag-actions-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nomag-timer-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nomag-seed-group + .nomag-timer-group {
+  padding-left: 20px;
+  border-left: 2px solid var(--nm-border);
+}
+
+@container (max-width: 679px) {
+  .nomag-toolbar-secondary {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nomag-seed-group + .nomag-timer-group {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 10px;
+    border-top: 1px solid var(--nm-border);
+    width: 100%;
+  }
+}
+
+.nomag-diff-group {
+  display: inline-flex;
+  border: 1px solid var(--nm-border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--nm-surface-alt);
+}
+
+.nomag-diff-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: var(--nm-ink);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-right: 1px solid var(--nm-border-strong);
+}
+
+.nomag-diff-btn:last-child {
+  border-right: none;
+}
+
+.nomag-diff-btn.is-active {
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+}
+
+.nomag-diff-btn.is-diabolique {
+  color: var(--nm-primary);
+}
+
+.nomag-diff-btn.is-diabolique.is-active {
+  background: var(--nm-ink);
+  color: var(--nm-primary);
+}
+
+.nomag-stars {
+  color: var(--nm-primary);
+  letter-spacing: 1px;
+}
+
+.nomag-diff-btn.is-active .nomag-stars {
+  color: var(--nm-primary);
+}
+
+.nomag-diabolique-label {
+  color: var(--nm-primary);
+}
+
+.nomag-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nomag-clock {
+  font-family: var(--nm-font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--nm-surface-alt);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--nm-border);
+}
+
+.nomag-clock.is-completed {
+  background: var(--nm-success-soft);
+  border-color: var(--nm-success);
+  color: var(--nm-success);
+}
+
+.nomag-victory-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-top: 14px;
+  border-radius: 0;
+  background: var(--nm-success-soft);
+  border: 1px solid var(--nm-success);
+  color: var(--nm-success);
+  font-weight: 700;
+}
+
+/* Stage */
+.nomag-stage {
+  background: var(--nm-surface);
+  border: none;
+  border-radius: 0;
+  padding: 24px 0;
+  box-shadow: none;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.nomag-pause-curtain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  gap: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--nm-surface-alt),
+    var(--nm-surface-alt) 12px,
+    var(--nm-surface) 12px,
+    var(--nm-surface) 24px
+  );
+  border-radius: 8px;
+  border: 1px dashed var(--nm-border);
+}
+
+/* Barre de fin de partie isolée sous le plateau */
+.nomag-endgame-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 0;
+  background: var(--nm-surface);
+  border: none;
+  border-top: 1px solid var(--nm-border);
+  border-radius: 0;
+}
+
+.nomag-endgame-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nm-ink-soft);
+}
+
+.nomag-btn-danger-soft {
+  color: var(--nm-primary);
+  border-color: var(--nm-border-strong);
+}
+
+.nomag-btn-danger-soft:hover:not(:disabled) {
+  background: var(--nm-ink);
+  border-color: var(--nm-border-strong);
+  color: var(--nm-on-ink);
+}
+
+.nomag-pause-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.nomag-pause-sub {
+  margin: 0 0 8px;
+  color: var(--nm-ink-soft);
+}
+
+.nomag-standalone-footer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--nm-ink-soft);
+  padding-top: 8px;
+}
+
+/* Modales */
+.nomag-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--nm-ink-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.nomag-modal {
+  background: var(--nm-surface);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px var(--nm-ink-backdrop);
+  overflow: hidden;
+}
+
+.nomag-modal-wide {
+  max-width: 660px;
+}
+
+.nomag-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--nm-border);
+}
+
+.nomag-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nomag-modal-header h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.nomag-modal-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.nomag-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--nm-border);
+  background: var(--nm-surface-alt);
+}
+
+.nomag-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nomag-pill {
+  background: var(--nm-surface-alt);
+  border: 1px solid var(--nm-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+}
+
+.nomag-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.nomag-field input[type='number'],
+.nomag-field input[type='text'] {
+  padding: 8px 10px;
+  border: 1px solid var(--nm-border);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.nomag-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.nomag-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--nm-ink-soft);
+  background: var(--nm-surface-alt);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.nomag-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nomag-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--nm-surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.nomag-progress-fill {
+  height: 100%;
+  background: var(--nm-primary);
+  transition: width 0.2s ease;
+}
+
+.nomag-alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.nomag-alert-error {
+  background: var(--nm-danger-soft);
+  color: var(--nm-danger);
+  border: 1px solid var(--nm-border-strong);
+}
+
+.nomag-info-body h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: var(--nm-accent);
+}
+
+.nomag-info-body ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.nomag-info-summary {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--nm-ink);
+}
+
+.nomag-diff-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.nomag-credit-block {
+  background: var(--nm-surface-alt);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.nomag-credit-block p {
+  margin: 4px 0 0;
+  color: var(--nm-ink-soft);
+}
+
+@media (max-width: 680px) {
+  .nomag-player-header {
+    flex-wrap: wrap;
+  }
+  .nomag-player-brand {
+    flex: 1 1 100%;
+  }
+  .nomag-diff-name {
+    display: none;
+  }
+  .nomag-stage {
+    padding: 16px 0;
+  }
+}
+
+/* Pavé numérique 3x3 mutualisé (Sudoku, Kakuro, ...) */
+.nomag-digit-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 224px;
+}
+
+.nomag-digit-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--nm-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--nm-surface-alt);
+}
+
+.nomag-digit-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--nm-ink);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.nomag-digit-mode-btn.is-active {
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+}
+
+.nomag-digit-shortcut-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--nm-ink-soft);
+  text-align: center;
+}
+
+.nomag-digit-shortcut-hint kbd {
+  background: var(--nm-surface-alt);
+  border: 1px solid var(--nm-border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.75rem;
+  font-family: var(--nm-font-mono);
+}
+
+.nomag-digit-numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.nomag-digit-num-btn {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1px solid var(--nm-border);
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.1s ease, border-color 0.1s ease, transform 0.06s ease;
+}
+
+.nomag-digit-num-btn:hover:not(:disabled) {
+  background: var(--nm-primary-soft);
+  border-color: var(--nm-primary);
+}
+
+.nomag-digit-num-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.nomag-digit-num-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nomag-digit-numpad.is-normal-mode .nomag-digit-num-btn span {
+  font-size: 1.45rem;
+}
+
+.nomag-digit-numpad.is-candidate-mode .nomag-digit-num-btn {
+  background: var(--nm-primary-soft);
+  border-style: dashed;
+  border-color: var(--nm-primary);
+}
+
+.nomag-digit-numpad.is-candidate-mode .nomag-digit-num-btn span {
+  font-size: 0.95rem;
+  color: var(--nm-primary);
+}
+
+.nomag-digit-extra-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nomag-digit-conflict-alert {
+  background: var(--nm-danger-soft);
+  color: var(--nm-danger);
+  border: 1px solid var(--nm-border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .nomag-digit-controls {
+    width: 100%;
+    max-width: 340px;
+  }
+}

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <title>Nuage céleste (Organique (Voronoï)) — Base prédécoupée</title>
+  <rect x="0" y="0" width="1000" height="1000" fill="#e0f2fe"/>
+  <rect x="24" y="24" width="952" height="952" fill="none" stroke="#0284c7" stroke-width="4" opacity="0.7"/>
+  <circle cx="815" cy="175" r="82" fill="#fde047" opacity="0.9"/>
+  <circle cx="815" cy="175" r="108" fill="none" stroke="#facc15" stroke-width="4" opacity="0.5"/>
+  <polygon points="510,770 465,860 505,860 480,950 545,845 505,845" fill="#f59e0b"/>
+  <g data-layer="precut-cells">
+  <polygon points="526.7,719.1 485.7,678.2 510.7,623.9 552,631.7 541.4,708.3" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="526.7,719.1 525.3,727.1 469.2,758.2 419.2,688.2 485.7,678.2" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="419.2,688.2 413.4,678.2 430.8,612.7 491.8,599.2 510.7,623.9 485.7,678.2" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="491.8,599.2 497.7,567 533.6,547 579.7,561.5 586.9,573.8 552,631.7 510.7,623.9" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="552,631.7 599.7,657.2 590.2,704 541.4,708.3" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="619.2,732.4 617.2,745.8 566.5,769.1 545.1,761.5 525.3,727.1 526.7,719.1 541.4,708.3 590.2,704" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="445.2,851.7 469.2,758.2 525.3,727.1 545.1,761.5 488.5,851.7" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="491.8,599.2 430.8,612.7 397.3,569.2 418.5,535.8 460.5,527.4 497.7,567" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="354.8,573.8 397.3,569.2 430.8,612.7 413.4,678.2 337.3,656.4 330.6,645.5 346.5,581.3" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="586.9,573.8 579.7,561.5 600.9,501.1 619.5,494.3 660.4,523.2 664.8,551 618.7,582.8" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="477.2,487.4 531.6,481.5 533.6,547 497.7,567 460.5,527.4" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="531.6,481.5 541.9,471.8 600.9,501.1 579.7,561.5 533.6,547" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="586.9,573.8 618.7,582.8 641.6,642.1 599.7,657.2 552,631.7" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="641.6,642.1 669.6,654.1 654.7,708.8 619.2,732.4 590.2,704 599.7,657.2" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="354.8,573.8 331.9,494.6 391.2,479 418.5,535.8 397.3,569.2" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="460.5,527.4 418.5,535.8 391.2,479 408.2,445.8 452.3,451.4 477.2,487.4" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="237.7,560.3 249.8,554.3 346.5,581.3 330.6,645.5 301.9,642 267.5,623.7 235.7,568.2" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="331.9,494.6 354.8,573.8 346.5,581.3 249.8,554.3 301.3,479.3" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="600.9,501.1 541.9,471.8 543.5,456 605.9,405.3 634.4,443.3 619.5,494.3" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="634.4,443.3 682.8,443.2 707.9,480.5 660.4,523.2 619.5,494.3" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="702.2,574 664.8,551 660.4,523.2 707.9,480.5 727.9,485.4 744,521.8" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="618.7,582.8 664.8,551 702.2,574 709.3,592.3 669.6,654.1 641.6,642.1" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="452.3,451.4 498,396 543.5,456 541.9,471.8 531.6,481.5 477.2,487.4" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="408.2,445.8 391.2,479 331.9,494.6 301.3,479.3 299.3,473.7 317.9,417.2 334.1,409" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="452.3,451.4 408.2,445.8 416.8,375.7 422.6,369.7 498,388.3 498,396" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="299.3,473.7 301.3,479.3 249.8,554.3 237.7,560.3 144.3,470.9 217.2,443.1" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="671.4,354 706.1,396.7 682.8,443.2 634.4,443.3 605.9,405.3" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="543.5,456 498,396 498,388.3 501.2,383.7 575.5,368.3 605.9,405.3" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="682.8,443.2 706.1,396.7 747.9,396.6 763,454.6 727.9,485.4 707.9,480.5" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="788.9,459.4 824.3,492.7 825.3,499.3 786,537.9 744,521.8 727.9,485.4 763,454.6" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="789.2,559 752.2,605 709.3,592.3 702.2,574 744,521.8 786,537.9" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="669.6,654.1 709.3,592.3 752.2,605 819.5,722.3" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="299.3,473.7 217.2,443.1 246.5,383.6 266.4,374.9 317.9,417.2" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="334.1,409 317.9,417.2 266.4,374.9 275.7,345.3 318.2,312.2 341,331.5 351.7,371.6" fill="#e0e7ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="408.2,445.8 334.1,409 351.7,371.6 416.8,375.7" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="341,331.5 394.9,319.3 421.7,335 422.6,369.7 416.8,375.7 351.7,371.6" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="422.6,369.7 421.7,335 445.1,314 492.9,313.7 496.8,316.4 501.2,383.7 498,388.3" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="633.2,286.4 674.1,315.8 671.4,354 605.9,405.3 575.5,368.3 581,298.9" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="496.8,316.4 567.5,291.6 581,298.9 575.5,368.3 501.2,383.7" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="858,606.8 789.2,559 786,537.9 825.3,499.3 862,522.3" fill="#f0f9ff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  <polygon points="633.2,286.4 581,298.9 567.5,291.6 522.5,185.8 649,185.8" fill="#ffffff" stroke="#1e3a8a" stroke-opacity="0.18" stroke-width="1.5"/>
+  </g>
+  <g data-layer="outer-border">
+  <polyline points="217.2,443.1 246.5,383.6" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="246.5,383.6 266.4,374.9" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="445.2,851.7 469.2,758.2" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="545.1,761.5 488.5,851.7" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="488.5,851.7 445.2,851.7" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="752.2,605 819.5,722.3" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="819.5,722.3 669.6,654.1" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="144.3,470.9 217.2,443.1" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="421.7,335 445.1,314" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="445.1,314 492.9,313.7" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="492.9,313.7 496.8,316.4" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="789.2,559 752.2,605" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="469.2,758.2 419.2,688.2" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="671.4,354 706.1,396.7" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="567.5,291.6 522.5,185.8" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="522.5,185.8 649,185.8" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="649,185.8 633.2,286.4" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="633.2,286.4 674.1,315.8" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="674.1,315.8 671.4,354" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="266.4,374.9 275.7,345.3" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="275.7,345.3 318.2,312.2" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="318.2,312.2 341,331.5" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="341,331.5 394.9,319.3" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="394.9,319.3 421.7,335" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="330.6,645.5 301.9,642" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="301.9,642 267.5,623.7" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="267.5,623.7 235.7,568.2" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="235.7,568.2 237.7,560.3" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="496.8,316.4 567.5,291.6" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="669.6,654.1 654.7,708.8" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="654.7,708.8 619.2,732.4" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="858,606.8 789.2,559" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="862,522.3 858,606.8" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="788.9,459.4 824.3,492.7" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="824.3,492.7 825.3,499.3" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="763,454.6 788.9,459.4" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="706.1,396.7 747.9,396.6" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="747.9,396.6 763,454.6" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="413.4,678.2 337.3,656.4" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="337.3,656.4 330.6,645.5" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="419.2,688.2 413.4,678.2" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="619.2,732.4 617.2,745.8" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="617.2,745.8 566.5,769.1" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="566.5,769.1 545.1,761.5" fill="none" stroke="#1e3a8a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <circle cx="154.9" cy="537.1" r="22" fill="#10b981" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="858.2" cy="471.4" r="22" fill="#ef4444" stroke="#ffffff" stroke-width="4"/>
+</svg>

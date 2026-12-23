@@ -1,0 +1,45 @@
+{
+  "name": "nomag-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "nomag-lib",
+    "nomag",
+    "module-sudoku",
+    "module-hashi",
+    "module-mots-croises",
+    "module-logigramme",
+    "module-kakuro",
+    "module-labyrinthe",
+    "module-slitherlink",
+    "module-mots-meles"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @nomag/app",
+    "dev:sudoku": "npm run dev -w @nomag/sudoku",
+    "dev:hashi": "npm run dev -w @nomag/hashi",
+    "dev:crossword": "npm run dev -w @nomag/mots-croises",
+    "dev:logigramme": "npm run dev -w @nomag/logigramme",
+    "dev:kakuro": "npm run dev -w @nomag/kakuro",
+    "dev:labyrinthe": "npm run dev -w @nomag/labyrinthe",
+    "dev:slitherlink": "npm run dev -w @nomag/slitherlink",
+    "dev:mots-meles": "npm run dev -w @nomag/mots-meles",
+    "build": "npm run build -w @nomag/lib && npm run build -w @nomag/sudoku && npm run build -w @nomag/hashi && npm run build -w @nomag/mots-croises && npm run build -w @nomag/logigramme && npm run build -w @nomag/kakuro && npm run build -w @nomag/labyrinthe && npm run build -w @nomag/slitherlink && npm run build -w @nomag/mots-meles && npm run build -w @nomag/app",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1",
+    "vitest": "^3.0.6"
+  }
+}

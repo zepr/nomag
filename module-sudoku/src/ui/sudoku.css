@@ -1,0 +1,111 @@
+.sudoku-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+}
+
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  width: min(468px, 100%);
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--nm-border-strong);
+  background: var(--nm-surface);
+  user-select: none;
+  box-shadow: 0 4px 14px var(--nm-ink-ghost);
+}
+
+.sudoku-cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--nm-border);
+  background: var(--nm-surface);
+  color: var(--nm-primary);
+  cursor: pointer;
+  transition: background-color 0.08s ease;
+}
+
+.sudoku-cell:focus {
+  outline: none;
+}
+
+.sudoku-cell.border-right-thick {
+  border-right: 2.5px solid var(--nm-border-strong);
+}
+
+.sudoku-cell.border-bottom-thick {
+  border-bottom: 2.5px solid var(--nm-border-strong);
+}
+
+.sudoku-cell.is-clue {
+  background: var(--nm-surface-alt);
+  box-shadow: inset 0 0 0 1px var(--nm-surface);
+  color: var(--nm-ink);
+  font-weight: 800;
+}
+
+.sudoku-cell.is-peer {
+  background-image: linear-gradient(var(--nm-primary-alpha-07), var(--nm-primary-alpha-07));
+}
+
+.sudoku-cell.is-same-number {
+  background: var(--nm-primary-soft);
+  background-image: none;
+}
+
+.sudoku-cell.is-selected {
+  background: var(--nm-primary-light) !important;
+  background-image: none;
+  box-shadow: inset 0 0 0 2px var(--nm-primary);
+  z-index: 2;
+}
+
+.sudoku-cell.is-conflict {
+  background: var(--nm-danger-soft) !important;
+  background-image: none;
+  color: var(--nm-danger) !important;
+}
+
+.sudoku-cell.is-conflict.is-selected {
+  box-shadow: inset 0 0 0 2px var(--nm-primary);
+}
+
+.sudoku-digit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.1rem, 3.2vw, 1.65rem);
+  line-height: 1;
+}
+
+.sudoku-candidates {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+}
+
+.sudoku-cand {
+  font-size: clamp(0.48rem, 1.25vw, 0.68rem);
+  font-weight: 600;
+  color: var(--nm-ink-muted);
+  line-height: 1;
+}

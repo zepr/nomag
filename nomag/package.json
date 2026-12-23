@@ -1,0 +1,29 @@
+{
+  "name": "@nomag/app",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@nomag/lib": "*",
+    "@nomag/sudoku": "*",
+    "@nomag/hashi": "*",
+    "@nomag/mots-croises": "*",
+    "@nomag/logigramme": "*",
+    "@nomag/kakuro": "*",
+    "@nomag/labyrinthe": "*",
+    "@nomag/slitherlink": "*",
+    "@nomag/mots-meles": "*",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5"
+  }
+}

@@ -1,0 +1,188 @@
+.sl-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.sl-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  background: var(--nm-surface-alt);
+  border: 1px solid var(--nm-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.sl-mode-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sl-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  border: 1px solid var(--nm-border);
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.sl-mode-pill.is-fence {
+  background: var(--nm-primary);
+  color: var(--nm-on-primary);
+  border-color: var(--nm-primary);
+}
+
+.sl-mouse-hint {
+  font-size: 0.8rem;
+  color: var(--nm-ink-soft);
+}
+
+.sl-warning {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--nm-primary-soft);
+  border: 1px solid var(--nm-primary);
+  color: var(--nm-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sl-board-wrap {
+  width: min(620px, 100%);
+  display: flex;
+  justify-content: center;
+  user-select: none;
+}
+
+.sl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+}
+
+.sl-cell-bg {
+  fill: transparent;
+  transition: fill 0.1s ease, stroke 0.1s ease;
+  cursor: pointer;
+}
+
+.sl-cell-bg.is-satisfied {
+  fill: var(--nm-success-soft);
+  stroke: var(--nm-success);
+  stroke-width: 1.5;
+}
+
+.sl-cell-bg.is-selected {
+  fill: var(--nm-primary-alpha-08);
+  stroke: var(--nm-primary-alpha-55);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+}
+
+.sl-cell-bg.is-selected.is-fence-mode {
+  fill: var(--nm-primary-alpha-16);
+  stroke: var(--nm-primary);
+  stroke-width: 2.2;
+  stroke-dasharray: none;
+}
+
+.sl-cell-bg.is-over {
+  fill: var(--nm-danger-soft);
+  stroke: var(--nm-danger-soft);
+}
+
+.sl-cell-bg.is-over.is-selected {
+  stroke: var(--nm-primary);
+}
+
+.sl-clue-text {
+  font-size: 24px;
+  font-weight: 800;
+  fill: var(--nm-ink);
+  pointer-events: none;
+  font-family: var(--nm-font-sans, sans-serif);
+}
+
+.sl-clue-text.is-satisfied {
+  fill: var(--nm-success);
+}
+
+.sl-clue-text.is-over {
+  fill: var(--nm-danger);
+}
+
+.sl-edge-guide {
+  stroke: var(--nm-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  pointer-events: none;
+}
+
+.sl-edge-armed-halo {
+  stroke: var(--nm-primary-alpha-28);
+  stroke-width: 10;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.sl-edge-fence {
+  stroke: var(--nm-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.sl-edge-fence.is-solution {
+  stroke: var(--nm-primary);
+}
+
+.sl-edge-cross line {
+  stroke: var(--nm-ink-faint);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sl-edge-hit {
+  stroke: transparent;
+  stroke-width: 22;
+  stroke-linecap: round;
+}
+
+.sl-edge-group.is-interactive .sl-edge-hit {
+  cursor: pointer;
+}
+
+.sl-edge-group.is-interactive:hover .sl-edge-guide {
+  stroke: var(--nm-primary);
+  stroke-width: 4;
+  stroke-dasharray: none;
+  opacity: 0.45;
+}
+
+.sl-dot {
+  fill: var(--nm-ink);
+}
+
+.sl-dot.is-error {
+  fill: var(--nm-danger);
+}
+
+.sl-dot-error-halo {
+  fill: var(--nm-danger-soft);
+}

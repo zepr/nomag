@@ -1,0 +1,492 @@
+.logi-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.logi-story-card {
+  background: var(--nm-surface-alt);
+  border: 1px solid var(--nm-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.logi-story-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.logi-story-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-family: var(--nm-font-serif);
+}
+
+.logi-story-card p {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--nm-ink-soft);
+}
+
+.logi-theme-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.logi-main-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+
+.logi-grid-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+
+.logi-grid-stage {
+  position: relative;
+  display: inline-block;
+}
+
+.logi-table {
+  border-collapse: collapse;
+  user-select: none;
+  background: var(--nm-surface);
+}
+
+.logi-corner {
+  border: none;
+  background: transparent;
+}
+
+.logi-cat-col-head {
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 4px;
+  border: 2px solid var(--nm-border-strong);
+}
+
+.logi-cat-col-head.is-axis-active {
+  background: var(--nm-primary);
+}
+
+.logi-item-col-head {
+  height: 92px;
+  width: 34px;
+  padding: 6px 2px;
+  border: 1px solid var(--nm-border);
+  border-bottom: 2.5px solid var(--nm-border-strong);
+  vertical-align: bottom;
+  background: var(--nm-surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--nm-ink);
+}
+
+.logi-table.is-diabolique .logi-item-col-head {
+  height: 78px;
+  width: 26px;
+  font-size: 0.7rem;
+}
+
+.logi-table.is-diabolique .logi-cell-btn {
+  width: 26px;
+  height: 26px;
+  font-size: 0.85rem;
+}
+
+.logi-table.is-diabolique .logi-item-row-head {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+}
+
+.logi-item-col-head span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  max-height: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logi-item-col-head.is-axis-active {
+  background: var(--nm-primary-soft);
+  color: var(--nm-primary);
+}
+
+.logi-cat-row-head {
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 28px;
+  padding: 4px 3px;
+  border: 2px solid var(--nm-border-strong);
+}
+
+.logi-cat-row-head span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.logi-cat-row-head.is-axis-active {
+  background: var(--nm-primary);
+}
+
+.logi-item-row-head {
+  padding: 0 9px;
+  height: 34px;
+  text-align: right;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--nm-surface);
+  border: 1px solid var(--nm-border);
+  border-right: 2.5px solid var(--nm-border-strong);
+  color: var(--nm-ink);
+}
+
+.logi-item-row-head.is-axis-active {
+  background: var(--nm-primary-soft);
+  color: var(--nm-primary);
+}
+
+.logi-void {
+  border: none;
+  background: transparent;
+}
+
+.logi-cell-td {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--nm-border);
+  position: relative;
+}
+
+.logi-cell-td.subgrid-top {
+  border-top: 2.5px solid var(--nm-border-strong);
+}
+
+.logi-cell-td.subgrid-bottom,
+.logi-item-row-head.subgrid-bottom {
+  border-bottom: 2.5px solid var(--nm-border-strong);
+}
+
+.logi-cell-td.subgrid-left {
+  border-left: 2.5px solid var(--nm-border-strong);
+}
+
+.logi-cell-td.subgrid-right,
+.logi-item-col-head.subgrid-right {
+  border-right: 2.5px solid var(--nm-border-strong);
+}
+
+.logi-cell-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: var(--nm-surface);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.logi-cell-btn:focus {
+  outline: none;
+}
+
+.logi-cell-btn.is-true {
+  color: var(--nm-primary);
+  background: var(--nm-primary-soft);
+}
+
+.logi-cell-btn.is-false {
+  color: var(--nm-ink);
+}
+
+.logi-cell-btn.is-selected {
+  background: var(--nm-primary-light) !important;
+  box-shadow: inset 0 0 0 2px var(--nm-primary);
+}
+
+.logi-cell-btn.is-conflict {
+  background: var(--nm-danger-soft) !important;
+  color: var(--nm-danger) !important;
+}
+
+.logi-cell-btn.is-conflict.is-selected {
+  box-shadow: inset 0 0 0 2px var(--nm-primary);
+}
+
+/* Palette latérale 3 valeurs */
+.logi-palette {
+  width: 238px;
+  background: var(--nm-surface);
+  border: 1px solid var(--nm-border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.logi-palette.is-embedded-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 272px;
+  padding: 12px;
+  gap: 10px;
+  z-index: 4;
+}
+
+.logi-palette-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-bottom: 1px solid var(--nm-border);
+  padding-bottom: 10px;
+}
+
+.logi-palette-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nm-ink-soft);
+}
+
+.logi-palette-pair {
+  font-size: 0.96rem;
+  color: var(--nm-ink);
+}
+
+.logi-palette-cats {
+  font-size: 0.78rem;
+  color: var(--nm-ink-soft);
+}
+
+.logi-value-table {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.logi-val-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 8px;
+  border: 1.5px solid var(--nm-border);
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.logi-val-btn:hover:not(:disabled) {
+  border-color: var(--nm-border-strong);
+}
+
+.logi-val-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.logi-val-symbol {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.logi-val-btn.is-true-btn .logi-val-symbol {
+  color: var(--nm-primary);
+}
+
+.logi-val-btn.is-true-btn.is-active {
+  background: var(--nm-primary-soft);
+  border-color: var(--nm-primary);
+  color: var(--nm-primary);
+}
+
+.logi-val-btn.is-true-btn.is-active .logi-val-symbol {
+  color: var(--nm-primary);
+}
+
+.logi-val-btn.is-false-btn .logi-val-symbol {
+  color: var(--nm-ink);
+}
+
+.logi-val-btn.is-false-btn.is-active {
+  background: var(--nm-ink);
+  border-color: var(--nm-border-strong);
+  color: var(--nm-on-ink);
+}
+
+.logi-val-btn.is-false-btn.is-active .logi-val-symbol {
+  color: var(--nm-on-ink);
+}
+
+.logi-val-btn.is-empty-btn.is-active {
+  background: var(--nm-surface-alt);
+  border-color: var(--nm-border-strong);
+  color: var(--nm-ink);
+}
+
+.logi-shortcut-hint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--nm-ink-soft);
+  text-align: center;
+}
+
+.logi-shortcut-hint kbd {
+  background: var(--nm-surface-alt);
+  border: 1px solid var(--nm-border);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 0.72rem;
+  font-family: var(--nm-font-mono);
+}
+
+.logi-autocross {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logi-conflict-alert {
+  background: var(--nm-danger-soft);
+  color: var(--nm-danger);
+  border: 1px solid var(--nm-border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Solution table */
+.logi-solution-box {
+  background: var(--nm-success-soft);
+  border: 1px solid var(--nm-success);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.logi-solution-box h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  color: var(--nm-success);
+}
+
+.logi-solution-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--nm-surface);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.88rem;
+}
+
+.logi-solution-table th,
+.logi-solution-table td {
+  padding: 7px 10px;
+  border: 1px solid var(--nm-border);
+  text-align: left;
+}
+
+.logi-solution-table th {
+  background: var(--nm-primary-soft);
+  font-weight: 700;
+}
+
+/* Clues */
+.logi-clues-card {
+  background: var(--nm-surface);
+  border: 1px solid var(--nm-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.logi-clues-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--nm-ink);
+  border-bottom: 2px solid var(--nm-border-strong);
+  padding-bottom: 4px;
+}
+
+.logi-clues-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 8px 20px;
+  font-size: 0.9rem;
+}
+
+.logi-clue-item {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.logi-clue-item input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.logi-clues-list li.is-checked {
+  color: var(--nm-ink-soft);
+}
+
+@media (max-width: 720px) {
+  .logi-palette {
+    width: 100%;
+  }
+
+  .logi-palette.is-embedded-corner {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+  }
+}

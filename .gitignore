@@ -1,0 +1,47 @@
+# Dépendances & caches Node / Vite / TypeScript
+node_modules/
+.npm/
+.cache/
+.vite/
+*.tsbuildinfo
+
+# Ressources générées (builds, couverture, PDF générés)
+dist/
+dist-ssr/
+build/
+out/
+coverage/
+*.pdf
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variables d'environnement locales
+.env
+.env.local
+.env.*.local
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.history/
+
+# IntelliJ IDEA / JetBrains IDEs
+.idea/
+.idea_modules/
+*.iml
+*.ipr
+*.iws
+
+# Système & fichiers temporaires
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo

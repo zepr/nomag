@@ -1,0 +1,122 @@
+.hashi-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.hashi-legend {
+  font-size: 0.85rem;
+  color: var(--nm-ink-soft);
+  text-align: center;
+}
+
+.hashi-legend code {
+  background: var(--nm-surface-alt);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--nm-font-mono);
+  font-size: 0.8rem;
+}
+
+.hashi-warning {
+  background: var(--nm-primary-soft);
+  color: var(--nm-ink);
+  border: 1px solid var(--nm-primary);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.hashi-svg {
+  width: min(640px, 100%);
+  height: auto;
+  user-select: none;
+  touch-action: manipulation;
+  background: var(--nm-surface);
+  border: 1px solid var(--nm-border);
+  border-radius: 10px;
+}
+
+.hashi-dot {
+  fill: var(--nm-border);
+}
+
+.hashi-corridor-hit {
+  cursor: pointer;
+}
+
+.hashi-corridor-hit:hover {
+  stroke: var(--nm-primary-alpha-16);
+}
+
+.hashi-bridge-line {
+  stroke: var(--nm-ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.hashi-arrow {
+  cursor: pointer;
+  fill: var(--nm-ink-faint);
+  transition: fill 0.12s ease;
+}
+
+.hashi-arrow:hover,
+.hashi-arrow:focus {
+  fill: var(--nm-primary);
+  outline: none;
+}
+
+.hashi-arrow.has-bridge {
+  fill: var(--nm-ink);
+}
+
+.hashi-island-circle {
+  fill: var(--nm-surface);
+  stroke: var(--nm-ink);
+  stroke-width: 2.2;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.hashi-island.is-complete .hashi-island-circle {
+  fill: var(--nm-success-soft);
+  stroke: var(--nm-success);
+}
+
+.hashi-island.is-over .hashi-island-circle {
+  fill: var(--nm-danger-soft);
+  stroke: var(--nm-danger-soft);
+}
+
+.hashi-island-target {
+  font-size: 16px;
+  font-weight: 800;
+  fill: var(--nm-ink);
+  pointer-events: none;
+}
+
+.hashi-island.is-complete .hashi-island-target {
+  fill: var(--nm-success);
+}
+
+.hashi-island.is-over .hashi-island-target {
+  fill: var(--nm-danger);
+}
+
+.hashi-island-created {
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: var(--nm-ink-medium);
+  pointer-events: none;
+}
+
+.hashi-island.is-complete .hashi-island-created {
+  fill: var(--nm-success);
+}
+
+.hashi-island.is-over .hashi-island-created {
+  fill: var(--nm-danger);
+}

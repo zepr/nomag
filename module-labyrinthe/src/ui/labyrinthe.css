@@ -1,0 +1,279 @@
+.laby-workspace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+
+.laby-board-wrap {
+  flex: 1 1 460px;
+  max-width: 640px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--nm-border);
+  box-shadow: 0 8px 24px var(--nm-ink-subtle);
+  background: var(--nm-surface);
+  user-select: none;
+  touch-action: none;
+}
+
+.laby-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.laby-cell {
+  transition: filter 0.12s ease;
+}
+
+.laby-cell.is-clickable {
+  cursor: pointer;
+}
+
+.laby-cell.is-next:hover {
+  filter: brightness(0.95);
+}
+
+.laby-dir-badge {
+  cursor: pointer;
+  transition: transform 0.12s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.laby-dir-badge:hover {
+  transform: scale(1.12);
+}
+
+.laby-panel {
+  flex: 0 0 248px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: var(--nm-surface);
+  border: 1px solid var(--nm-border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.laby-theme-card {
+  background: var(--nm-surface);
+  border: 1px solid var(--nm-border);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+}
+
+.laby-theme-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.laby-family-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--nm-primary);
+  background: var(--nm-primary-soft);
+  border: 1px solid var(--nm-primary-light);
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+}
+
+.laby-cell-count {
+  font-size: 0.75rem;
+  color: var(--nm-ink-soft);
+  font-weight: 600;
+}
+
+.laby-theme-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--nm-ink);
+}
+
+.laby-theme-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--nm-ink-soft);
+}
+
+.laby-status-box {
+  background: var(--nm-surface);
+  border: 1px solid var(--nm-border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.laby-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--nm-ink);
+}
+
+.laby-stat-row strong {
+  font-size: 1.05rem;
+  color: var(--nm-ink);
+}
+
+.laby-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--nm-ink-soft);
+  border-top: 1px solid var(--nm-border);
+  padding-top: 0.45rem;
+}
+
+.laby-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.laby-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.laby-dpad-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.laby-dpad-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--nm-ink-soft);
+}
+
+.laby-dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(3, 48px);
+  gap: 0.4rem;
+}
+
+.laby-dpad-btn,
+.laby-dpad-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1.5px solid var(--nm-border);
+  background: var(--nm-surface);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--nm-ink);
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.laby-dpad-btn.is-forward {
+  border-color: var(--nm-border-strong);
+  background: var(--nm-ink);
+  color: var(--nm-on-ink);
+}
+
+.laby-dpad-btn.is-forward:hover:not(:disabled) {
+  background: var(--nm-ink);
+  opacity: 0.84;
+  transform: translateY(-1px);
+}
+
+.laby-dpad-btn.is-back {
+  border-style: dashed;
+  border-color: var(--nm-ink-light);
+  background: var(--nm-surface);
+  color: var(--nm-ink-soft);
+}
+
+.laby-dpad-btn.is-back:hover:not(:disabled) {
+  background: var(--nm-surface-alt);
+}
+
+.laby-dpad-btn.is-disabled,
+.laby-dpad-center:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: var(--nm-surface-alt);
+}
+
+.laby-dpad-center {
+  font-size: 1.05rem;
+  color: var(--nm-ink-soft);
+}
+
+.laby-dpad-center:hover:not(:disabled) {
+  background: var(--nm-ink);
+  border-color: var(--nm-border-strong);
+  color: var(--nm-on-ink);
+}
+
+.laby-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.laby-action-btn {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--nm-border);
+  background: var(--nm-surface);
+  color: var(--nm-ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.laby-action-btn:hover:not(:disabled) {
+  background: var(--nm-surface-alt);
+  border-color: var(--nm-border-strong);
+}
+
+.laby-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.laby-action-secondary {
+  color: var(--nm-ink-soft);
+}
+
+.laby-help {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--nm-ink-soft);
+}
+
+@media (max-width: 780px) {
+  .laby-panel {
+    flex: 1 1 100%;
+    max-width: 640px;
+  }
+}

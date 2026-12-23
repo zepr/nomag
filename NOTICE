@@ -1,0 +1,26 @@
+NoMag - Générateur de magazines de jeux papier au format PDF
+Copyright 2026 NoMag Contributors
+
+Ce logiciel (code source) est distribué sous licence Apache 2.0 (voir LICENSE).
+
+---
+Attributions des ressources tierces et bases de données :
+
+1. Polices de caractères (embarquées pour le rendu PDF UTF-8)
+   - DejaVu Sans / Liberation Sans / Inter (selon police intégrée dans nomag-lib/assets)
+   - Licence libre (SIL OFL 1.1 / Bitstream Vera / Apache 2.0).
+
+2. Base lexicale et définitions du module Mots-croisés (@nomag/mots-croises)
+   - Les fichiers de données lexicales situés dans `module-mots-croises/data/`
+     sont distincts du code source et sont distribués sous licence
+     Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0
+     International (CC BY-SA 4.0) :
+     https://creativecommons.org/licenses/by-sa/4.0/
+   - Sources :
+     * Wiktionnaire francophone (https://fr.wiktionary.org/), extrait structuré
+       via Kaikki.org / Wiktextract (Tatu Ylönen, https://kaikki.org/).
+     * Fréquences lexicales inspirées de Lexique 3 (Boris New & Christophe
+       Pallier, http://www.lexique.org/, CC BY-SA 4.0).
+   - Modifications : normalisation orthographique (majuscules A-Z sans accents),
+     filtrage par longueur et sélection de définitions concises adaptées aux
+     grilles de mots croisés. Voir `module-mots-croises/data/SOURCES.md`.
