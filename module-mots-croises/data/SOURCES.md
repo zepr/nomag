@@ -29,9 +29,9 @@ Le fichier `dictionary.json` embarqué contient déjà un lexique français soig
 
 ```bash
 # 1. Télécharger le dump JSONL français depuis https://kaikki.org/dictionary/French/
-# 2. (Optionnel) Télécharger Lexique383.tsv depuis http://www.lexique.org/
+# 2. (Optionnel) Télécharger Lexique4.15.txt depuis http://www.lexique.org/
 npm run dict:build -w @nomag/mots-croises -- \
   --kaikki /chemin/vers/kaikki.org-dictionary-French.jsonl \
-  --lexique /chemin/vers/Lexique383.tsv \
+  --lexique /chemin/vers/Lexique4.15.txt \
   --max 18000
 ```
