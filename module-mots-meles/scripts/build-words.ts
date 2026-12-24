@@ -1,12 +1,14 @@
 /**
  * Script reproductible d'enrichissement de la banque lexicale thématique
- * pour @nomag/mots-meles à partir de Kaikki.org (Wiktionnaire FR) et Lexique 3/4.
+ * pour @nomag/mots-meles à partir de Kaikki.org (`frwiktionary` :
+ * https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz) et Lexique 3/4.
+ * (Ne pas utiliser https://kaikki.org/dictionary/French/ : issu du Wiktionnaire anglophone.)
  *
  * Licence des données générées : CC BY-SA 4.0 (voir ../data/SOURCES.md et ../../NOTICE).
  *
  * Usage :
  *   npm run dict:build -w @nomag/mots-meles -- \
- *     --kaikki /chemin/vers/kaikki.org-dictionary-French.jsonl \
+ *     --kaikki /chemin/vers/raw-wiktextract-data.jsonl \
  *     [--lexique /chemin/vers/Lexique4.15.txt] \
  *     [--max-per-theme 120] \
  *     [--min-freq 1.5] \
@@ -257,7 +259,7 @@ async function main() {
   const keepExisting = !args.includes('--no-keep-existing');
 
   if (!kaikkiPath || !fs.existsSync(kaikkiPath)) {
-    console.error('Erreur : veuillez fournir --kaikki <chemin-vers-kaikki.org-dictionary-French.jsonl>');
+    console.error('Erreur : veuillez fournir --kaikki <chemin-vers-raw-wiktextract-data.jsonl>');
     process.exit(1);
   }
   if (lexiquePath && !fs.existsSync(lexiquePath)) {

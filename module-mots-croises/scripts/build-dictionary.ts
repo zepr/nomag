@@ -2,11 +2,13 @@
  * Script reproductible d'ingestion de dictionnaire français pour @nomag/mots-croises.
  *
  * Sources supportées (Option A - CC BY-SA 4.0) :
- * - Wiktionnaire francophone extrait par Kaikki.org (JSONL) : https://kaikki.org/dictionary/French/
+ * - Wiktionnaire francophone extrait par Kaikki.org (`frwiktionary`, JSONL) :
+ *   https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz (à décompresser avec gunzip)
+ *   (Ne pas utiliser https://kaikki.org/dictionary/French/ : définitions en anglais.)
  * - Lexique 3 (TSV : colonnes ortho / freqlivres) ou Lexique 4.x (TSV : colonnes 1_Mot / 11_FreqOrtho) : http://www.lexique.org/
  *
  * Usage :
- *   npm run dict:build -w @nomag/mots-croises -- --kaikki ./kaikki-fr.jsonl [--lexique ./Lexique4.15.txt] [--max 18000]
+ *   npm run dict:build -w @nomag/mots-croises -- --kaikki ./raw-wiktextract-data.jsonl [--lexique ./Lexique4.15.txt] [--max 18000]
  */
 
 import fs from 'node:fs';
@@ -123,7 +125,7 @@ async function main() {
   const maxEntries = Number(getArg('--max') ?? '18000');
 
   if (!kaikkiPath || !fs.existsSync(kaikkiPath)) {
-    console.error('Erreur : veuillez fournir --kaikki <chemin-vers-kaikki-fr.jsonl>');
+    console.error('Erreur : veuillez fournir --kaikki <chemin-vers-raw-wiktextract-data.jsonl>');
     process.exit(1);
   }
 

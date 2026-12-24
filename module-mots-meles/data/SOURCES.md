@@ -8,7 +8,8 @@ Conformément à la séparation code/données du projet **NoMag** :
 ## Référentiels sources
 
 1. **Wiktionnaire francophone (via Kaikki.org / Wiktextract)**
-   - Source : https://fr.wiktionary.org/ et extraction structurée https://kaikki.org/dictionary/French/ (Tatu Ylönen, `wiktextract`).
+   - Source : https://fr.wiktionary.org/ et extraction structurée https://kaikki.org/frwiktionary/ (`raw-wiktextract-data.jsonl.gz`, Tatu Ylönen, `wiktextract`).
+   - *(Attention : ne pas utiliser `kaikki.org/dictionary/French/`, qui provient du Wiktionnaire anglophone.)*
    - Licence : CC BY-SA 4.0 / GFDL.
    - Contenu utilisé : noms communs français catégorisés par domaine/thème (`senses[].topics`, `categories`), formes accentuées conservées pour l'affichage (`display`).
 
@@ -26,11 +27,12 @@ Conformément à la séparation code/données du projet **NoMag** :
 
 ## Enrichir la banque de mots
 
-Le fichier `words.json` embarqué permet une utilisation immédiate hors-ligne. Pour l'enrichir depuis un dump complet Kaikki.org + Lexique 4.15 :
+Le fichier `words.json` embarqué permet une utilisation immédiate hors-ligne. Pour l'enrichir depuis un dump complet Kaikki.org (`frwiktionary`) + Lexique 4.15 :
 
 ```bash
+# 1. Télécharger et décompresser https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz
 npm run dict:build -w @nomag/mots-meles -- \
-  --kaikki /chemin/vers/kaikki.org-dictionary-French.jsonl \
+  --kaikki /chemin/vers/raw-wiktextract-data.jsonl \
   --lexique /chemin/vers/Lexique4.15.txt \
   --max-per-theme 120 \
   --min-freq 1.5
