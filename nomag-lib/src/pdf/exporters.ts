@@ -304,15 +304,20 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
   doc.setModificationDate(FIXED_PDF_DATE);
 
   const fonts = await loadStandardFonts(doc);
+  const includeSolutions = options.includeSolutions !== false;
+  const coverBlackAndWhite = Boolean(options.coverBlackAndWhite);
+  const coverFgColor = coverBlackAndWhite ? PDF_COLORS.black : PDF_COLORS.white;
 
   // 1. Page de garde
   const coverPage = doc.addPage([A4_WIDTH_MM * MM_TO_PT, A4_HEIGHT_MM * MM_TO_PT]);
   const coverCtx = createPdfDrawContext(coverPage, fonts);
 
-  // Fond rose NoMag (#FF0066) sur toute la première page
-  coverCtx.rect(0, 0, A4_WIDTH_MM, A4_HEIGHT_MM, {
-    fillColor: PDF_COLORS.pink,
-  });
+  // Fond coloré du thème sur toute la première page (omis en mode noir et blanc)
+  if (!coverBlackAndWhite) {
+    coverCtx.rect(0, 0, A4_WIDTH_MM, A4_HEIGHT_MM, {
+      fillColor: PDF_COLORS.pink,
+    });
+  }
 
   // Chargement des ressources graphiques de couverture (logo 1024px + motifs)
   const { getCoverLogoPngBytes, getCoverIconPngBytes } = await import('./coverAssets');
@@ -381,7 +386,7 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
     height: logoHeightMm * MM_TO_PT,
   });
 
-  // Informations textuelles en blanc
+  // Informations textuelles (blanches sur fond coloré, noires en mode noir et blanc)
   const titleY = logoBottomYMm + 10;
   coverCtx.centeredText(
     options.title || 'MAGAZINE DE JEUX DE LOGIQUE & DE LETTRES',
@@ -390,25 +395,26 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
     {
       fontSize: 14,
       weight: 'bold',
-      color: PDF_COLORS.white,
+      color: coverFgColor,
     }
   );
 
   // Bloc métadonnées
   const metaY = titleY + 9;
+  const gridCountLabel = `${options.pages.length} ${options.pages.length > 1 ? 'GRILLES' : 'GRILLE'}`;
   coverCtx.centeredText(
-    `${options.pages.length} ${options.pages.length > 1 ? 'GRILLES' : 'GRILLE'}  •  SOLUTIONS INCLUSES`,
+    includeSolutions ? `${gridCountLabel}  •  SOLUTIONS INCLUSES` : gridCountLabel,
     A4_WIDTH_MM / 2,
     metaY,
     {
       fontSize: 11,
       weight: 'bold',
-      color: PDF_COLORS.white,
+      color: coverFgColor,
     }
   );
   coverCtx.centeredText(`Graine (Seed) : ${options.seed}`, A4_WIDTH_MM / 2, metaY + 7, {
     fontSize: 10,
-    color: PDF_COLORS.white,
+    color: coverFgColor,
   });
 
   // Sommaire des modules inclus
@@ -416,10 +422,10 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
   coverCtx.text('AU SOMMAIRE DE CE NUMÉRO', 26, summaryTop, {
     fontSize: 11.5,
     weight: 'bold',
-    color: PDF_COLORS.white,
+    color: coverFgColor,
   });
   coverCtx.line(26, summaryTop + 6, A4_WIDTH_MM - 26, summaryTop + 6, {
-    strokeColor: PDF_COLORS.white,
+    strokeColor: coverFgColor,
     lineWidth: 0.4,
   });
 
@@ -438,12 +444,12 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
     coverCtx.text(mod.name, 28, rowY, {
       fontSize: itemFontSize,
       weight: 'bold',
-      color: PDF_COLORS.white,
+      color: coverFgColor,
     });
     coverCtx.text(String(mod.count), A4_WIDTH_MM - 28, rowY, {
       fontSize: itemFontSize,
       weight: 'bold',
-      color: PDF_COLORS.white,
+      color: coverFgColor,
       align: 'right',
     });
     rowY += rowStep;
@@ -455,6 +461,8 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
 
   coverCtx.rect(qrBoxX, qrBoxY, qrBoxSizeMm, qrBoxSizeMm, {
     fillColor: PDF_COLORS.white,
+    strokeColor: coverBlackAndWhite ? PDF_COLORS.black : undefined,
+    lineWidth: coverBlackAndWhite ? 0.3 : undefined,
   });
 
   const qrData = QRCode.create(options.qrPayload, { errorCorrectionLevel: 'M' });
@@ -490,13 +498,13 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
     qrBoxY + qrBoxSizeMm + 5.5,
     {
       fontSize: 8.5,
-      color: PDF_COLORS.white,
+      color: coverFgColor,
     }
   );
   coverCtx.centeredText(`Code : ${options.compactCode}`, A4_WIDTH_MM / 2, qrBoxY + qrBoxSizeMm + 11.5, {
     fontSize: 9,
     weight: 'bold',
-    color: PDF_COLORS.white,
+    color: coverFgColor,
   });
 
   // 2. Pages de jeux A4
@@ -541,7 +549,7 @@ export async function exportMagazinePdf(options: MagazinePdfExportOptions): Prom
   }
 
   // 3. Pages de solutions (4 par page A4)
-  if (options.includeSolutions !== false) {
+  if (includeSolutions) {
     options.onProgress?.({
       current: total,
       total,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, expect, it } from 'vitest';
-import { PDFDocument } from 'pdf-lib';
+import { PDFArray, PDFDocument, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
 import { DIFFICULTY_LEVELS, type GameModule } from '../types/module';
 import { exportMagazinePdf, exportModulePdf } from './exporters';
 
@@ -150,5 +150,82 @@ describe('PDF exporters', () => {
     });
 
     expect(magPairs).toEqual(generatedPairs);
+  });
+
+  it('supports excluding solutions and rendering a black-and-white cover page in magazines', async () => {
+    const baseOpts = {
+      title: 'NoMag - Challenge du 24/12/2026',
+      seed: '24122026',
+      compactCode: '24122026-01f1-4',
+      qrPayload: 'https://nomag.local/?magazine=24122026-01f1-4',
+      moduleSummaries: [{ name: 'Mock Game', count: 4, difficultyMask: 15 as const }],
+      pages: DIFFICULTY_LEVELS.map((d, i) => ({
+        pageNumber: i + 1,
+        module: mockModule,
+        difficulty: d,
+        seedSalt: `p${i + 1}:mock:d${d}`,
+      })),
+    };
+
+    const colorBytes = await exportMagazinePdf({
+      ...baseOpts,
+      includeSolutions: true,
+      coverBlackAndWhite: false,
+    });
+    const bwBytes = await exportMagazinePdf({
+      ...baseOpts,
+      includeSolutions: false,
+      coverBlackAndWhite: true,
+    });
+
+    const colorDoc = await PDFDocument.load(colorBytes);
+    const bwDoc = await PDFDocument.load(bwBytes);
+    // Sans solutions : 1 couverture + 4 pages de jeux = 5 pages (vs 6 avec solutions)
+    expect(colorDoc.getPageCount()).toBe(6);
+    expect(bwDoc.getPageCount()).toBe(5);
+
+    const extractCoverStream = (doc: PDFDocument): string => {
+      const contents = doc.getPage(0).node.Contents();
+      if (!contents) return '';
+      const chunks: string[] = [];
+      const readEntry = (entry: unknown) => {
+        const obj = doc.context.lookup(entry as Parameters<typeof doc.context.lookup>[0]);
+        if (obj instanceof PDFRawStream) {
+          chunks.push(Buffer.from(decodePDFRawStream(obj).decode()).toString('latin1'));
+        }
+      };
+      if (contents instanceof PDFArray) {
+        for (let i = 0; i < contents.size(); i++) {
+          readEntry(contents.get(i));
+        }
+      } else {
+        readEntry(contents);
+      }
+      return chunks.join('\n');
+    };
+
+    const colorStream = extractCoverStream(colorDoc);
+    const bwStream = extractCoverStream(bwDoc);
+
+    // Le fond rose (#ff0066 -> "1 0 0.4 rg") est présent en mode couleur mais absent en mode N&B
+    expect(colorStream).toContain('1 0 0.4 rg');
+    expect(bwStream).not.toContain('1 0 0.4 rg');
+    // Le texte en mode N&B passe en noir ("0 0 0 rg") et non en blanc ("1 1 1 rg")
+    expect(bwStream).toContain('0 0 0 rg');
+    // "1 1 1 rg" apparaît encore pour le carré blanc sous le QR code (1 seule fois),
+    // mais les textes ne sont plus en blanc (plusieurs occurrences en couleur vs 1 seule en N&B).
+    const countMatches = (haystack: string, needle: string) =>
+      haystack.split(needle).length - 1;
+    expect(countMatches(bwStream, '1 1 1 rg')).toBe(1);
+    expect(countMatches(colorStream, '1 1 1 rg')).toBeGreaterThan(1);
+    // pdf-lib encode les chaînes en hexadécimal majuscule (<...>)
+    const solutionsHex = Buffer.from('SOLUTIONS INCLUSES', 'latin1').toString('hex').toUpperCase();
+    const titleHex = Buffer.from('NoMag - Challenge du 24/12/2026', 'latin1')
+      .toString('hex')
+      .toUpperCase();
+    expect(colorStream).toContain(titleHex);
+    expect(bwStream).toContain(titleHex);
+    expect(colorStream).toContain(solutionsHex);
+    expect(bwStream).not.toContain(solutionsHex);
   });
 });

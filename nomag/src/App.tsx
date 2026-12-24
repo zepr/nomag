@@ -429,7 +429,15 @@ export const App: React.FC = () => {
       </main>
 
       <footer className="nm-footer">
-        <strong>NoMag</strong> - Not Only a Magazine - Licence Apache 2.0
+        <a
+          className="nm-footer-link"
+          href="https://github.com/zepr/nomag"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <strong>NoMag</strong> - Not Only a Magazine
+        </a>{' '}
+        - Licence Apache 2.0
       </footer>
 
       {showSettingsModal && (

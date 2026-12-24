@@ -238,6 +238,8 @@ export interface MagazinePdfExportOptions {
   /** Optionnel : génère chaque grille avec la graine unitaire du Challenge du jour */
   dailyChallenge?: boolean;
   includeSolutions?: boolean;
+  /** Optionnel : imprime la page de garde en noir et blanc (sans fond coloré, texte noir) */
+  coverBlackAndWhite?: boolean;
   moduleSummaries: { name: string; count: number; difficultyMask: DifficultyMask }[];
   onProgress?: (info: PdfProgressInfo) => void;
 }

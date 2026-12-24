@@ -76,10 +76,13 @@ describe('NoMag App', () => {
 
     fireEvent.click(screen.getByLabelText('Challenge du jour'));
 
+    expect(screen.queryByLabelText(/Titre affiché sur la page de garde/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/Graine \(Seed\)/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/Nombre de pages de jeux/i)).not.toBeInTheDocument();
 
     const dailySeed = getDailyChallengeSeed();
+    const expectedDailyTitle = `NoMag - Challenge du ${dailySeed.slice(0, 2)}/${dailySeed.slice(2, 4)}/${dailySeed.slice(4, 8)}`;
+    expect(screen.getByTestId('magazine-daily-title')).toHaveTextContent(expectedDailyTitle);
     // 8 modules * 4 niveaux = 32 pages, tous les niveaux (f), ratio 1
     expect(screen.getByTestId('magazine-compact-code')).toHaveTextContent(
       `${dailySeed}-01f1-02f1-03f1-04f1-05f1-06f1-07f1-08f1-32`
@@ -112,10 +115,39 @@ describe('NoMag App', () => {
 
     // Décocher "Challenge du jour" réactive les champs généraux et restaure la configuration normale
     fireEvent.click(screen.getByLabelText('Challenge du jour'));
+    expect(screen.getByLabelText(/Titre affiché sur la page de garde/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Nombre de pages de jeux/i)).toBeInTheDocument();
     expect(screen.getByTestId('magazine-compact-code').textContent).toMatch(
       /-0141-0241-0341-0441-0541-0641-0741-0841-24$/
     );
+  });
+
+  it('provides solution inclusion (checked by default) and B&W cover checkboxes with centered Challenge du jour row', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Créer un Magazine PDF' }));
+
+    // La sélection Challenge du jour est placée dans sa propre ligne dédiée avant les autres champs
+    const dailyToggle = screen.getByLabelText('Challenge du jour');
+    const dailyRow = dailyToggle.closest('.nm-daily-row');
+    expect(dailyRow).not.toBeNull();
+    const titleInput = screen.getByLabelText(/Titre affiché sur la page de garde/i);
+    expect(dailyRow!.compareDocumentPosition(titleInput) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    // Checkbox réponses cochée par défaut (24 jeux + 6 solutions + 1 garde = 31 pages)
+    const includeSolutionsCb = screen.getByLabelText('Intégrer les grilles de réponses');
+    expect(includeSolutionsCb).toBeChecked();
+    expect(screen.getByText('31 pages')).toBeInTheDocument();
+
+    fireEvent.click(includeSolutionsCb);
+    expect(includeSolutionsCb).not.toBeChecked();
+    expect(screen.getByText('Non incluses')).toBeInTheDocument();
+    expect(screen.getByText('25 pages')).toBeInTheDocument();
+
+    // Checkbox couverture N&B décochée par défaut
+    const bwCoverCb = screen.getByLabelText('Imprimer la première page en noir et blanc');
+    expect(bwCoverCb).not.toBeChecked();
+    fireEvent.click(bwCoverCb);
+    expect(bwCoverCb).toBeChecked();
   });
 
   it('updates all modules when selecting global difficulties and allows individual overrides afterwards', () => {
@@ -371,9 +403,10 @@ describe('NoMag App', () => {
   it('hides the alphabetical hexadecimal indexing subtitle and displays the updated footer', () => {
     render(<App />);
     expect(screen.queryByText(/Indexés par ordre alphabétique/i)).not.toBeInTheDocument();
-    expect(screen.getByRole('contentinfo')).toHaveTextContent(
-      'NoMag - Not Only a Magazine - Licence Apache 2.0'
-    );
+    const footer = screen.getByRole('contentinfo');
+    expect(footer).toHaveTextContent('NoMag - Not Only a Magazine - Licence Apache 2.0');
+    const repoLink = within(footer).getByRole('link', { name: 'NoMag - Not Only a Magazine' });
+    expect(repoLink).toHaveAttribute('href', 'https://github.com/zepr/nomag');
   });
 
   it('opens the theme configuration modal from the banner gear icon and switches primary color while preserving #000000, #ffffff, and #dddddd', () => {

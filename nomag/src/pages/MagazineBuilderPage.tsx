@@ -42,6 +42,17 @@ function gcd(a: number, b: number): number {
   return x || 1;
 }
 
+function formatDailyChallengeDate(ddmmyyyy: string): string {
+  if (/^\d{8}$/.test(ddmmyyyy)) {
+    return `${ddmmyyyy.slice(0, 2)}/${ddmmyyyy.slice(2, 4)}/${ddmmyyyy.slice(4, 8)}`;
+  }
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = String(now.getFullYear());
+  return `${dd}/${mm}/${yyyy}`;
+}
+
 export interface MagazineBuilderPageProps {
   registry: readonly RegisteredModule[];
   initialCompactCode?: string | null;
@@ -54,6 +65,8 @@ export const MagazineBuilderPage: React.FC<MagazineBuilderPageProps> = ({
   const [title, setTitle] = useState<string>('NoMag — Édition Papier');
   const [seed, setSeed] = useState<string>(() => generateRandomSeed());
   const [dailyChallenge, setDailyChallenge] = useState<boolean>(false);
+  const [includeSolutions, setIncludeSolutions] = useState<boolean>(true);
+  const [coverBlackAndWhite, setCoverBlackAndWhite] = useState<boolean>(false);
   const [nbPages, setNbPages] = useState<number>(() =>
     Math.max(1, Math.min(200, registry.length * 3))
   );
@@ -163,6 +176,9 @@ export const MagazineBuilderPage: React.FC<MagazineBuilderPageProps> = ({
   );
 
   const effectiveSeed = dailyChallenge ? getSessionDailyChallengeSeed() : seed.trim() || 'NoMag';
+  const effectiveTitle = dailyChallenge
+    ? `NoMag - Challenge du ${formatDailyChallengeDate(effectiveSeed)}`
+    : title.trim() || 'NoMag Magazine';
   const effectiveNbPages = useMemo(() => {
     if (!dailyChallenge) return Math.max(1, Math.min(200, nbPages));
     return dailyRows.reduce(
@@ -295,14 +311,15 @@ export const MagazineBuilderPage: React.FC<MagazineBuilderPageProps> = ({
     try {
       const planned = planMagazine(magazineConfig, registry);
       const bytes = await exportMagazinePdf({
-        title: title.trim() || 'NoMag Magazine',
+        title: effectiveTitle,
         seed: magazineConfig.seed,
         compactCode,
         qrPayload,
         pages: planned.pages,
         moduleSummaries: planned.moduleSummaries,
         dailyChallenge,
-        includeSolutions: true,
+        includeSolutions,
+        coverBlackAndWhite,
         onProgress: setProgress,
       });
       const safeSeed = magazineConfig.seed.replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -317,7 +334,7 @@ export const MagazineBuilderPage: React.FC<MagazineBuilderPageProps> = ({
     }
   }
 
-  const solutionPages = effectiveNbPages > 0 ? Math.ceil(effectiveNbPages / 4) : 0;
+  const solutionPages = includeSolutions && effectiveNbPages > 0 ? Math.ceil(effectiveNbPages / 4) : 0;
   const totalPdfPages = 1 + effectiveNbPages + solutionPages;
 
   return (
@@ -326,57 +343,55 @@ export const MagazineBuilderPage: React.FC<MagazineBuilderPageProps> = ({
       <div className="nm-builder-main">
         <section className="nm-panel">
           <h2>1. Paramètres généraux du magazine</h2>
-          <div className="nm-form-grid">
-            <label className="nomag-field">
-              <span>Titre affiché sur la page de garde</span>
+          <div className="nm-daily-row">
+            <label className={`nomag-daily-toggle ${dailyChallenge ? 'is-active' : ''}`}>
               <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="NoMag — Édition Été"
+                type="checkbox"
+                checked={dailyChallenge}
+                onChange={(e) => setDailyChallenge(e.target.checked)}
               />
+              <span>Challenge du jour</span>
             </label>
+            {dailyChallenge && (
+              <span className="nm-muted nm-daily-hint" data-testid="magazine-daily-title">
+                <strong>{effectiveTitle}</strong> — 1 grille par niveau sélectionné pour chaque jeu inclus ({effectiveNbPages}{' '}
+                {effectiveNbPages > 1 ? 'pages' : 'page'} de jeux).
+              </span>
+            )}
+          </div>
 
-            <div className="nomag-field">
-              <div className="nm-seed-label-row">
-                <label className={`nomag-daily-toggle ${dailyChallenge ? 'is-active' : ''}`}>
+          {!dailyChallenge && (
+            <div className="nm-form-grid">
+              <label className="nomag-field">
+                <span>Titre affiché sur la page de garde</span>
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="NoMag — Édition Été"
+                />
+              </label>
+
+              <div className="nomag-field">
+                <label htmlFor="magazine-seed-input">Graine (Seed) déterministe</label>
+                <div className="nm-inline-input">
                   <input
-                    type="checkbox"
-                    checked={dailyChallenge}
-                    onChange={(e) => setDailyChallenge(e.target.checked)}
+                    id="magazine-seed-input"
+                    type="text"
+                    value={seed}
+                    onChange={(e) => setSeed(e.target.value)}
+                    placeholder="Chaîne libre..."
                   />
-                  <span>Challenge du jour</span>
-                </label>
+                  <button
+                    type="button"
+                    className="nomag-btn nomag-btn-ghost nomag-btn-sm"
+                    onClick={() => setSeed(generateRandomSeed())}
+                  >
+                    Aléatoire
+                  </button>
+                </div>
               </div>
-              {dailyChallenge ? (
-                <span className="nm-muted">
-                  1 grille par niveau sélectionné pour chaque jeu inclus ({effectiveNbPages}{' '}
-                  {effectiveNbPages > 1 ? 'pages' : 'page'} de jeux).
-                </span>
-              ) : (
-                <>
-                  <label htmlFor="magazine-seed-input">Graine (Seed) déterministe</label>
-                  <div className="nm-inline-input">
-                    <input
-                      id="magazine-seed-input"
-                      type="text"
-                      value={seed}
-                      onChange={(e) => setSeed(e.target.value)}
-                      placeholder="Chaîne libre..."
-                    />
-                    <button
-                      type="button"
-                      className="nomag-btn nomag-btn-ghost nomag-btn-sm"
-                      onClick={() => setSeed(generateRandomSeed())}
-                    >
-                      Aléatoire
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
 
-            {!dailyChallenge && (
               <label className="nomag-field">
                 <span>Nombre de pages de jeux (A4)</span>
                 <input
@@ -387,7 +402,26 @@ export const MagazineBuilderPage: React.FC<MagazineBuilderPageProps> = ({
                   onChange={(e) => setNbPages(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
                 />
               </label>
-            )}
+            </div>
+          )}
+
+          <div className="nm-general-options">
+            <label className="nomag-checkbox">
+              <input
+                type="checkbox"
+                checked={includeSolutions}
+                onChange={(e) => setIncludeSolutions(e.target.checked)}
+              />
+              <span>Intégrer les grilles de réponses</span>
+            </label>
+            <label className="nomag-checkbox">
+              <input
+                type="checkbox"
+                checked={coverBlackAndWhite}
+                onChange={(e) => setCoverBlackAndWhite(e.target.checked)}
+              />
+              <span>Imprimer la première page en noir et blanc</span>
+            </label>
           </div>
 
           <div className="nm-global-diff-block">
@@ -546,7 +580,11 @@ export const MagazineBuilderPage: React.FC<MagazineBuilderPageProps> = ({
             </div>
             <div>
               <span>Pages de solutions (4×A6 / A4)</span>
-              <strong>{solutionPages} pages</strong>
+              <strong>
+                {includeSolutions
+                  ? `${solutionPages} ${solutionPages > 1 ? 'pages' : 'page'}`
+                  : 'Non incluses'}
+              </strong>
             </div>
             <div className="nm-summary-total">
               <span>Total du document PDF</span>
