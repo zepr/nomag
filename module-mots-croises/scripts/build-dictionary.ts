@@ -3,10 +3,10 @@
  *
  * Sources supportées (Option A - CC BY-SA 4.0) :
  * - Wiktionnaire francophone extrait par Kaikki.org (JSONL) : https://kaikki.org/dictionary/French/
- * - Lexique 3 (TSV de fréquences) : http://www.lexique.org/
+ * - Lexique 3 (TSV : colonnes ortho / freqlivres) ou Lexique 4.x (TSV : colonnes 1_Mot / 11_FreqOrtho) : http://www.lexique.org/
  *
  * Usage :
- *   npm run dict:build -w @nomag/mots-croises -- --kaikki ./kaikki-fr.jsonl [--lexique ./Lexique383.tsv] [--max 18000]
+ *   npm run dict:build -w @nomag/mots-croises -- --kaikki ./kaikki-fr.jsonl [--lexique ./Lexique4.15.txt] [--max 18000]
  */
 
 import fs from 'node:fs';
@@ -55,24 +55,50 @@ function cleanDefinition(gloss: string, normalizedWord: string): string | null {
   return clean;
 }
 
-async function loadLexiqueFrequencies(lexiquePath: string): Promise<Map<string, number>> {
+interface LexiqueLoadResult {
+  map: Map<string, number>;
+  sourceLabel: string;
+}
+
+async function loadLexiqueFrequencies(lexiquePath: string): Promise<LexiqueLoadResult> {
   const map = new Map<string, number>();
   const rl = readline.createInterface({
     input: fs.createReadStream(lexiquePath, { encoding: 'utf-8' }),
     crlfDelay: Infinity,
   });
   let headerParsed = false;
-  let orthoIdx = 0;
-  let freqIdx = 6;
+  let orthoIdx = -1;
+  let freqIdx = -1;
+  let sourceLabel = 'Lexique (http://www.lexique.org/)';
+
+  const findColumn = (cols: string[], candidates: readonly string[]): number => {
+    for (const name of candidates) {
+      const idx = cols.indexOf(name);
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  };
 
   for await (const line of rl) {
+    if (!line.trim()) continue;
     const cols = line.split('\t');
     if (!headerParsed) {
       headerParsed = true;
-      const o = cols.indexOf('ortho');
-      const f = cols.indexOf('freqlivres');
-      if (o >= 0) orthoIdx = o;
-      if (f >= 0) freqIdx = f;
+      const cleanHeaders = cols.map((h) => h.replace(/^\uFEFF/, '').trim());
+      orthoIdx = findColumn(cleanHeaders, ['1_Mot', 'ortho']);
+      freqIdx = findColumn(cleanHeaders, ['11_FreqOrtho', 'freqlivres', 'freqfilms2', '10_FreqMot']);
+      if (orthoIdx < 0 || freqIdx < 0) {
+        throw new Error(
+          `En-tête Lexique non reconnu dans "${lexiquePath}". Colonnes attendues : mot (1_Mot ou ortho) et fréquence (11_FreqOrtho ou freqlivres).`
+        );
+      }
+      const isLexique4 = cleanHeaders[orthoIdx] === '1_Mot' || cleanHeaders[freqIdx] === '11_FreqOrtho';
+      sourceLabel = isLexique4
+        ? 'Lexique 4 (http://www.lexique.org/)'
+        : 'Lexique 3 (http://www.lexique.org/)';
+      console.log(
+        `Lexique détecté : ${isLexique4 ? 'v4' : 'v3'} (mot="${cleanHeaders[orthoIdx]}", freq="${cleanHeaders[freqIdx]}")`
+      );
       continue;
     }
     const word = normalizeWord(cols[orthoIdx] ?? '');
@@ -82,7 +108,7 @@ async function loadLexiqueFrequencies(lexiquePath: string): Promise<Map<string, 
       if (freq > prev) map.set(word, freq);
     }
   }
-  return map;
+  return { map, sourceLabel };
 }
 
 async function main() {
@@ -101,9 +127,18 @@ async function main() {
     process.exit(1);
   }
 
-  const freqs = lexiquePath && fs.existsSync(lexiquePath)
-    ? await loadLexiqueFrequencies(lexiquePath)
-    : new Map<string, number>();
+  const lexiqueResult =
+    lexiquePath && fs.existsSync(lexiquePath)
+      ? await loadLexiqueFrequencies(lexiquePath)
+      : { map: new Map<string, number>(), sourceLabel: 'Lexique (http://www.lexique.org/)' };
+  const freqs = lexiqueResult.map;
+  if (lexiquePath && !fs.existsSync(lexiquePath)) {
+    console.error(`Erreur : fichier Lexique introuvable : "${lexiquePath}"`);
+    process.exit(1);
+  }
+  if (freqs.size > 0) {
+    console.log(`Fréquences chargées : ${freqs.size} mots uniques`);
+  }
 
   const bestByWord = new Map<string, { entry: LexiconEntry; freq: number }>();
 
@@ -149,6 +184,11 @@ async function main() {
     .slice(0, maxEntries)
     .map((x) => x.entry);
 
+  const tierCounts: Record<1 | 2 | 3, number> = { 1: 0, 2: 0, 3: 0 };
+  for (const entry of sorted) {
+    tierCounts[entry.t]++;
+  }
+
   const outPath = path.resolve(import.meta.dirname, '../data/dictionary.json');
   fs.writeFileSync(
     outPath,
@@ -157,7 +197,7 @@ async function main() {
         license: 'CC-BY-SA-4.0',
         sources: [
           'Wiktionnaire francophone (https://fr.wiktionary.org/) via Kaikki.org',
-          'Lexique 3 (http://www.lexique.org/)',
+          ...(freqs.size > 0 ? [lexiqueResult.sourceLabel] : []),
         ],
         entries: sorted,
       },
@@ -166,7 +206,9 @@ async function main() {
     ),
     'utf-8'
   );
-  console.log(`Dictionnaire écrit : ${sorted.length} entrées dans ${outPath}`);
+  console.log(
+    `Dictionnaire écrit : ${sorted.length} entrées (palier 1=${tierCounts[1]}, 2=${tierCounts[2]}, 3=${tierCounts[3]}) dans ${outPath}`
+  );
 }
 
 main().catch((err) => {
