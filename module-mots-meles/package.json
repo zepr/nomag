@@ -15,7 +15,8 @@
     "dev": "vite --port 5181",
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview --port 4181",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dict:build": "node --experimental-strip-types scripts/build-words.ts"
   },
   "dependencies": {
     "@nomag/lib": "*",

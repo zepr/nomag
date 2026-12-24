@@ -19,8 +19,24 @@ Attributions des ressources tierces et bases de données :
    - Sources :
      * Wiktionnaire francophone (https://fr.wiktionary.org/), extrait structuré
        via Kaikki.org / Wiktextract (Tatu Ylönen, https://kaikki.org/).
-     * Fréquences lexicales inspirées de Lexique 3 (Boris New & Christophe
-       Pallier, http://www.lexique.org/, CC BY-SA 4.0).
+     * Fréquences lexicales issues de Lexique 3 / Lexique 4 (Boris New &
+       Christophe Pallier, http://www.lexique.org/, CC BY-SA 4.0).
    - Modifications : normalisation orthographique (majuscules A-Z sans accents),
      filtrage par longueur et sélection de définitions concises adaptées aux
      grilles de mots croisés. Voir `module-mots-croises/data/SOURCES.md`.
+
+3. Banque lexicale thématique du module Mots mêlés (@nomag/mots-meles)
+   - Les fichiers de données lexicales situés dans `module-mots-meles/data/`
+     sont distincts du code source et sont distribués sous licence
+     Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0
+     International (CC BY-SA 4.0) :
+     https://creativecommons.org/licenses/by-sa/4.0/
+   - Sources :
+     * Wiktionnaire francophone (https://fr.wiktionary.org/), extrait structuré
+       via Kaikki.org / Wiktextract (Tatu Ylönen, https://kaikki.org/).
+     * Fréquences lexicales issues de Lexique 3 / Lexique 4 (Boris New &
+       Christophe Pallier, http://www.lexique.org/, CC BY-SA 4.0).
+   - Modifications : sélection de noms communs de 4 à 10 lettres regroupés par
+     thème, conservation de la forme accentuée pour l'affichage (`display`) et
+     normalisation A-Z sans accents pour la grille (`w`).
+     Voir `module-mots-meles/data/SOURCES.md`.

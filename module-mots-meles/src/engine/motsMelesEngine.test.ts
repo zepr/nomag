@@ -11,10 +11,10 @@ import {
 } from './motsMelesEngine';
 
 describe('Mots mêlés engine', () => {
-  it('provides a rich Apache-2.0 French word bank', () => {
+  it('provides a rich CC-BY-SA-4.0 French word bank', () => {
     const stats = getMotsMelesWordBankStats();
     expect(stats.count).toBeGreaterThanOrEqual(600);
-    expect(stats.license).toBe('Apache-2.0');
+    expect(stats.license).toBe('CC-BY-SA-4.0');
   });
 
   it('deterministically generates valid grids across all 4 difficulty levels', () => {

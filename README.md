@@ -57,4 +57,5 @@ npm run build       # Build de production de tous les modules et de NoMag
 ## Licences
 
 - **Code source** : licence Apache 2.0 (voir `LICENSE`).
-- **Données lexicales Mots-croisés (`module-mots-croises/data/`)** : licence **CC BY-SA 4.0** (Wiktionnaire FR via Kaikki.org + Lexique 3). Voir `NOTICE` et `module-mots-croises/data/SOURCES.md`.
+- **Données lexicales Mots-croisés (`module-mots-croises/data/`)** : licence **CC BY-SA 4.0** (Wiktionnaire FR via Kaikki.org + Lexique 3/4). Voir `NOTICE` et `module-mots-croises/data/SOURCES.md`.
+- **Banque lexicale Mots mêlés (`module-mots-meles/data/`)** : licence **CC BY-SA 4.0** (Wiktionnaire FR via Kaikki.org + Lexique 3/4). Voir `NOTICE` et `module-mots-meles/data/SOURCES.md`.
